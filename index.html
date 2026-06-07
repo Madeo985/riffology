@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Riff Grid — Guitar Rhythm Sketchpad</title>
+  <meta name="theme-color" content="#0b0f17" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="hero glass">
+      <div>
+        <p class="eyebrow">RIFF GRID v2</p>
+        <h1>Scrivi riff come un chitarrista.</h1>
+        <p class="sub">Group Mode per roba tipo <b>6+6+6</b>. Pick Mode per plettrate tipo <b>X x - U</b>. Tutto su griglia musicale.</p>
+      </div>
+      <div class="logoOrbit" aria-hidden="true"><span></span><span></span><span></span></div>
+    </section>
+
+    <section class="panel glass controls">
+      <div class="field small"><label>Time</label><input id="sig" value="4/4" /></div>
+      <div class="field small"><label>Subdiv</label><select id="subdiv"><option value="16">16th</option><option value="8">8th</option><option value="32">32nd</option></select></div>
+      <div class="field small"><label>BPM</label><input id="bpm" type="number" value="120" min="30" max="280" /></div>
+      <div class="field small"><label>Offset</label><input id="offset" type="number" value="0" min="0" max="128" /></div>
+      <button id="tap" class="btn ghost">Tap tempo</button>
+      <button id="audio" class="btn ghost">Attiva audio</button>
+    </section>
+
+    <section class="panel glass">
+      <div class="modeTabs">
+        <button class="tab active" data-mode="group">Group Mode <span>6+6+6</span></button>
+        <button class="tab" data-mode="pick">Pick Mode <span>X x - U</span></button>
+        <button class="tab" data-mode="hybrid">Hybrid <span>group + picking</span></button>
+      </div>
+
+      <div class="modeBox" id="groupBox">
+        <div class="field"><label>Grouping — distanze tra colpi/accenti</label><input id="groupInput" value="6+6+6" /></div>
+        <p class="hint">Esempio: <b>6+6+6</b> = colpo forte, aspetta 6 step, colpo forte, aspetta 6, colpo forte.</p>
+      </div>
+
+      <div class="modeBox hidden" id="pickBox">
+        <div class="field"><label>Picking / Chug pattern</label><input id="pickInput" value="X x x - U x - x X - - x" /></div>
+        <p class="hint"><b>X</b> chug forte · <b>x</b> chug leggero · <b>U</b> upstroke · <b>g</b> ghost · <b>-</b> pausa/sustain</p>
+      </div>
+
+      <div class="modeBox hidden" id="hybridBox">
+        <div class="field"><label>Grouping</label><input id="hyGroupInput" value="6+6+6" /></div>
+        <div class="field"><label>Fill/picking dentro il gruppo</label><input id="hyPickInput" value="X x x x x x" /></div>
+        <p class="hint">Il grouping decide DOVE cadono i colpi forti; il fill decide cosa succede tra un colpo forte e l'altro.</p>
+      </div>
+
+      <div class="actions">
+        <button id="apply" class="btn primary">Genera riff</button>
+        <button id="play" class="btn primary">Play</button>
+        <button id="step" class="btn">Step +1</button>
+        <button id="reset" class="btn">Reset</button>
+      </div>
+    </section>
+
+    <section class="panel glass readout">
+      <div class="stat"><span>Steps battuta</span><b id="barSteps">16</b></div>
+      <div class="stat"><span>Steps riff</span><b id="riffSteps">18</b></div>
+      <div class="stat"><span>Riallinea</span><b id="align">144</b></div>
+      <div class="stat"><span>Posizione</span><b id="pos">1</b></div>
+    </section>
+
+    <section class="visuals">
+      <div class="panel glass gridPanel">
+        <div class="sectionTitle"><h2>Griglia musicale</h2><span id="gridCaption">4/4 · 16th</span></div>
+        <div id="grid" class="grid"></div>
+      </div>
+      <div class="panel glass orbitPanel">
+        <div class="sectionTitle"><h2>Orbit</h2><span>loop view</span></div>
+        <canvas id="orbit" width="560" height="560"></canvas>
+      </div>
+    </section>
+
+    <section class="panel glass help">
+      <h2>For dummies</h2>
+      <p><b>Group Mode</b>: scrivi numeri tipo <code>6+6+6</code>. Sono distanze tra colpi forti.</p>
+      <p><b>Pick Mode</b>: scrivi direttamente la parte di chitarra, step per step: <code>X x - U</code>.</p>
+      <p><b>Step</b>: avanza di una plettrata/step per capire lentamente dove cade il riff nel loop.</p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
